@@ -16,7 +16,7 @@ export default async () => {
 	return (
 		<section className="flex size-full h-dvh items-center justify-center">
 			<div className="w-full max-w-sm">
-				<div className="flex animate-blurred-fade-in flex-col gap-y-3 p-4 animate-duration-400 fade-in">
+				<div className="fade-in flex animate-fade-in-up flex-col gap-y-3 p-4 animate-duration-400">
 					<h1 className="text-4xl font-black">
 						<span>{appConfig.name}</span>
 					</h1>
