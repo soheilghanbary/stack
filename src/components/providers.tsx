@@ -1,4 +1,5 @@
 'use client'
+
 import {
 	dehydrate,
 	HydrationBoundary,
@@ -8,7 +9,7 @@ import {
 import { ThemeProvider } from 'next-themes'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import { type PropsWithChildren, useState } from 'react'
-import { Toaster } from '../ui/toast'
+import { Toaster } from './ui/toast'
 
 const QueryProvider = ({ children }: PropsWithChildren) => {
 	const [queryClient] = useState(() => new QueryClient())
@@ -26,10 +27,10 @@ export default function Providers({ children }: PropsWithChildren) {
 		<NuqsAdapter>
 			<QueryProvider>
 				<ThemeProvider
+					enableSystem
 					attribute="class"
 					defaultTheme="system"
-					enableSystem
-					disableTransitionOnChange
+					// disableTransitionOnChange
 				>
 					{children}
 					<Toaster />
