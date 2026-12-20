@@ -1,7 +1,7 @@
-import { sayHello } from '@/lib/actions'
+import { getHello } from '@/lib/actions'
 
 export const MessageSSR = async () => {
-	const data = await sayHello()
+	const data = await getHello()
 	return (
 		<div className="w-full">
 			<span className="text-sm font-medium">Server Response</span>

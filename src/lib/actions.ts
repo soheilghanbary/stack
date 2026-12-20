@@ -1,5 +1,5 @@
 'use server'
 
-export async function sayHello() {
+export async function getHello() {
 	return { msg: 'Hello NextJS!' }
 }

@@ -1,13 +1,13 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
-import { sayHello } from '@/lib/actions'
+import { getHello } from '@/lib/actions'
 
 export const MessageCSR = () => {
 	const { data, isPending, isError } = useQuery({
 		queryKey: ['hello'],
 		queryFn: async () => {
 			const start = performance.now()
-			const response = await sayHello()
+			const response = await getHello()
 			return { response, durationMs: performance.now() - start }
 		},
 	})
@@ -19,7 +19,7 @@ export const MessageCSR = () => {
 	return (
 		<div className="w-full">
 			<span className="text-sm font-medium">Client Response</span>
-			<span className="ml-2 text-xs">{data.durationMs.toFixed(1)} ms</span>
+			<span className="ml-2 text-xs">{data.durationMs.toFixed(0)} ms</span>
 			<pre className="mt-1 rounded-md bg-muted p-2 font-mono text-xs shadow-sm">
 				{JSON.stringify(data.response)}
 			</pre>
