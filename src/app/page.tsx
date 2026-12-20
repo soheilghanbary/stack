@@ -41,9 +41,7 @@ export default async () => {
 						<ModeToggle />
 					</div>
 					<Separator />
-					<Suspense fallback={<p>Loading Client Data...</p>}>
-						<MessageCSR />
-					</Suspense>
+					<MessageCSR />
 					<Suspense fallback={<p>Loading Server Data...</p>}>
 						<MessageSSR />
 					</Suspense>

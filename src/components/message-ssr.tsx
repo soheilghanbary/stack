@@ -1,8 +1,7 @@
-import { call } from '@orpc/server'
-import { helloRouter } from '@/lib/orpc/router'
+import { sayHello } from '@/lib/actions'
 
 export const MessageSSR = async () => {
-	const data = await call(helloRouter)
+	const data = await sayHello()
 	return (
 		<div className="w-full">
 			<span className="text-sm font-medium">Server Response</span>
